@@ -23,7 +23,7 @@ any is left. The runbook is fount `docs/features/fount-fleet/g-production-runboo
 | `VAULT_REPO` | `fount-labs/fount-cloud-vault` | This repo |
 | `EDGE_REPO` | `fount-labs/fount-cloud` | The prod coordinator's config repo; step 0 |
 | `EDGE_MIN_TAG` | `v0.1.0` | fount-cloud's first release; raise to retire old coordinator releases |
-| `KEYSET_COMMITMENT` | `""` | Empty in `v0.1.0`, the generating release; `v0.1.1` sets it from `/generate` (step 4.6) |
+| `KEYSET_COMMITMENT` | `7dec0bf5…` | Empty in `v0.1.0`, the generating release; set in `v0.1.1` from `/generate`, checked offline with `check-bundle` (step 4.6) |
 | `SEND_KEYSET_COMMITMENT` | `""` | The Cloud pair holds no send keyset |
 | `VAULT_PEERS` | `cloud-vault-a…,cloud-vault-b…` | Step 0 |
 | `RECOVERY_RECIPIENTS`, `RECOVERY_THRESHOLD` | the Cloud holders' three age keys (drives A, B, C), 2 | `vaultctl recovery-keygen`, offline; step 4.0 |

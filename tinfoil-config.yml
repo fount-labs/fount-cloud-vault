@@ -44,7 +44,7 @@ containers:
       - VAULT_REPO: "fount-labs/fount-cloud-vault"
       - EDGE_REPO: "fount-labs/fount-cloud" # the production coordinator's config repo; never fount-cloud-coordinator, the test repo
       - EDGE_MIN_TAG: "v0.1.0" # the coordinator repo's first release with the vault boot; raise to retire old ones
-      - KEYSET_COMMITMENT: "" # empty only in v0.1.0, the release that generates (step 4.4); v0.1.1 sets it
+      - KEYSET_COMMITMENT: "7dec0bf5a90f171cecc73f2637148a95adfe92790dfeab4a7022d337d2419d32" # cloud-vault-a's /generate on v0.1.0 (step 4.4), checked offline with drives A and B
       - SEND_KEYSET_COMMITMENT: "" # the Cloud pair holds no send keyset
       - VAULT_PEERS: "cloud-vault-a.fount.containers.tinfoil.dev,cloud-vault-b.fount.containers.tinfoil.dev"
       - RECOVERY_RECIPIENTS: "age1vefgpdwkf7sgwlm92j22g68f8ngzvjmvl6npnq0nnqt3r7vza33sn9e9az,age1d5v3nda0lym7ver5dagcww97ezzpd8qfzsvldhrucla9ua5a59psxwstu0,age14y0wtd7fuvy48kgg2xdsks66g3m8ycuu6su7x9klnnp8gevnx5sq2ajs8p" # the Cloud holders, drives A, B and C (runbook step 4.0)
