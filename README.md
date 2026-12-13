@@ -9,7 +9,7 @@ attested release of [fount-cloud](https://github.com/fount-labs/fount-cloud) at 
 pair's and the Cloud pair's keys never mix.
 
 This repo holds no code. `tinfoil-config.yml` is fount-mail-vault's `cloud/tinfoil-config.yml`
-(at `d36b043`), released from the root here. The image is built by fount-mail-vault's
+(at `dbfbb0a`, `main`), released from the root here. The image is built by fount-mail-vault's
 **Build Image** workflow (reproducible, `scripts/build-image.sh`) and pinned by digest.
 
 **Draft.** Every value not known yet is a `TODO(G)`, and the release check refuses a tag while
@@ -19,7 +19,7 @@ any is left. The runbook is fount `docs/features/fount-fleet/g-production-runboo
 
 | Value | Here | From |
 |---|---|---|
-| Image | `TODO(G)` | fount-mail-vault Build Image from `main` (`d36b043` or later, with `COORDINATOR_MODE`); step 4.2 |
+| Image | `TODO(G)` | fount-mail-vault Build Image from `main` (`e9f0f12` or later, with `COORDINATOR_MODE`); step 4.2 |
 | `VAULT_REPO` | `fount-labs/fount-cloud-vault` | This repo |
 | `EDGE_REPO` | `fount-labs/fount-cloud` | The prod coordinator's config repo; step 0 |
 | `EDGE_MIN_TAG` | `v0.1.0` | fount-cloud's first release; raise to retire old coordinator releases |
@@ -30,7 +30,8 @@ any is left. The runbook is fount `docs/features/fount-fleet/g-production-runboo
 | `OPERATOR_KEY` | the mail pair's | Unchanged; signs `vaultctl import-s3` (step 4.9) |
 | `COORDINATOR_MODE` | `1` | Generations and the counter |
 | `GENERATION_AUTHORITY_KEY` | `""` | Empty in `v0.1.0` and `v0.1.1`; `v0.1.2` sets it from `/generate-generation` (steps 4.7–4.8) |
-| `GENERATION_FLOOR` | `106` | coordinator-a's `/status .mail.generation` (6, 2026-11-25 00:11 UTC) + 100; step 4.3 |
+| `GENERATION_FLOOR` | `133` | coordinator-a's `/status .mail.generation` when stopped (33, 2026-12-12), an upper bound on the prod edge's: it left the prod edge on 2026-12-01 with the same disk. + 100; step 4.3 |
+| `COORDINATOR_HOSTS` | `coordinator.fount.containers.tinfoil.dev` | Exactly one host (re-review N5). Set from `v0.1.0`, as the vault allows it without the authority key; the runbook adds it in `v0.1.2` (step 4.8) |
 | `COUNT_FLOOR` | `0` | A first register; no backup exists yet |
 
 ## Releasing
