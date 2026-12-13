@@ -19,14 +19,14 @@ any is left. The runbook is fount `docs/features/fount-fleet/g-production-runboo
 
 | Value | Here | From |
 |---|---|---|
-| Image | `TODO(G)` | fount-mail-vault Build Image from `main` (`e9f0f12` or later, with `COORDINATOR_MODE`); step 4.2 |
+| Image | v0.3.0 `sha256:bb1cfb25…` | fount-mail-vault Build Image from `main` (`e9f0f12`, with `COORDINATOR_MODE`); step 4.2 |
 | `VAULT_REPO` | `fount-labs/fount-cloud-vault` | This repo |
 | `EDGE_REPO` | `fount-labs/fount-cloud` | The prod coordinator's config repo; step 0 |
 | `EDGE_MIN_TAG` | `v0.1.0` | fount-cloud's first release; raise to retire old coordinator releases |
 | `KEYSET_COMMITMENT` | `""` | Empty in `v0.1.0`, the generating release; `v0.1.1` sets it from `/generate` (step 4.6) |
 | `SEND_KEYSET_COMMITMENT` | `""` | The Cloud pair holds no send keyset |
 | `VAULT_PEERS` | `cloud-vault-a…,cloud-vault-b…` | Step 0 |
-| `RECOVERY_RECIPIENTS`, `RECOVERY_THRESHOLD` | the mail pair's two age keys, 1 | Unchanged from `cloud/tinfoil-config.yml` |
+| `RECOVERY_RECIPIENTS`, `RECOVERY_THRESHOLD` | the Cloud holders' three age keys (drives A, B, C), 2 | `vaultctl recovery-keygen`, offline; step 4.0 |
 | `OPERATOR_KEY` | the mail pair's | Unchanged; signs `vaultctl import-s3` (step 4.9) |
 | `COORDINATOR_MODE` | `1` | Generations and the counter |
 | `GENERATION_AUTHORITY_KEY` | `""` | Empty in `v0.1.0` and `v0.1.1`; `v0.1.2` sets it from `/generate-generation` (steps 4.7–4.8) |
