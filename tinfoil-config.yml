@@ -51,7 +51,7 @@ containers:
       - RECOVERY_THRESHOLD: "2" # any two of the three drives recover the keyset
       - OPERATOR_KEY: "6b8cebf9ea0a064955b8673b49d715d70be2265b89c025b483a8e8ceec4ae986" # the mail pair's; signs vaultctl import-s3
       - COORDINATOR_MODE: "1"
-      - GENERATION_AUTHORITY_KEY: "" # empty in v0.1.0 and v0.1.1, which run /generate-generation (step 4.7); v0.1.2 sets it, and it becomes the edge's COORDINATOR_AUTHORITY_KEY
+      - GENERATION_AUTHORITY_KEY: "1wO0nULeGDbGNjkrSD1wGGx+VEutQot1QPpnngR9/AE=" # cloud-vault-a's /generate-generation on v0.1.1 (step 4.7); also the edge's COORDINATOR_AUTHORITY_KEY
       # At least the highest generation the edge has seen, or it refuses the
       # new coordinator's first as stale_generation. coordinator-a left the
       # prod edge on 2026-12-01 for the dev edge, keeping its disk and so its
