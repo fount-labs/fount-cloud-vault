@@ -26,10 +26,9 @@ networks:
 
 containers:
   - name: vault
-    # fount-mail-vault's Build Image, run from main at a commit with
-    # COORDINATOR_MODE (e9f0f12 or later). No such image exists yet: GHCR has
-    # only v0.1.0, v0.2.0 and v0.2.1 (sha256:3912264d…, the mail pair's).
-    image: "TODO(G): ghcr.io/fount-labs/fount-mail-vault@sha256:<Build Image from main>"
+    # fount-mail-vault v0.3.0: Build Image run 49084200133 from main at e9f0f12
+    # (COORDINATOR_MODE, the boot proof, counter version 2, the share check).
+    image: "ghcr.io/fount-labs/fount-mail-vault@sha256:bb1cfb258ab1cf5e914f88238635c1d3eb979900aef18d4f1cf0316ca1458a6a"
     networks: [peers]
     keys: [transfer]
     attestation: true
@@ -48,8 +47,8 @@ containers:
       - KEYSET_COMMITMENT: "" # empty only in v0.1.0, the release that generates (step 4.4); v0.1.1 sets it
       - SEND_KEYSET_COMMITMENT: "" # the Cloud pair holds no send keyset
       - VAULT_PEERS: "cloud-vault-a.fount.containers.tinfoil.dev,cloud-vault-b.fount.containers.tinfoil.dev"
-      - RECOVERY_RECIPIENTS: "age1fuy00zm6yjuygfxxng6tsnugy2qkc0qdsfqcxer2p3um6u2a347slrf550,age1w8709c8vfnrevkmlz75n34n074elz4tgv220jx9vlf4qfsu3ruksaelxer" # the mail pair's holders
-      - RECOVERY_THRESHOLD: "1"
+      - RECOVERY_RECIPIENTS: "age1fuy00zm6yjuygfxxng6tsnugy2qkc0qdsfqcxer2p3um6u2a347slrf550,age1w8709c8vfnrevkmlz75n34n074elz4tgv220jx9vlf4qfsu3ruksaelxer" # TODO(G): the Cloud recipients (runbook step 4.0); these are the mail pair's holders
+      - RECOVERY_THRESHOLD: "1" # TODO(G): step 4.0
       - OPERATOR_KEY: "6b8cebf9ea0a064955b8673b49d715d70be2265b89c025b483a8e8ceec4ae986" # the mail pair's; signs vaultctl import-s3
       - COORDINATOR_MODE: "1"
       - GENERATION_AUTHORITY_KEY: "" # empty in v0.1.0 and v0.1.1, which run /generate-generation (step 4.7); v0.1.2 sets it, and it becomes the edge's COORDINATOR_AUTHORITY_KEY
