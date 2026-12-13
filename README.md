@@ -29,7 +29,7 @@ any is left. The runbook is fount `docs/features/fount-fleet/g-production-runboo
 | `RECOVERY_RECIPIENTS`, `RECOVERY_THRESHOLD` | the Cloud holders' three age keys (drives A, B, C), 2 | `vaultctl recovery-keygen`, offline; step 4.0 |
 | `OPERATOR_KEY` | the mail pair's | Unchanged; signs `vaultctl import-s3` (step 4.9) |
 | `COORDINATOR_MODE` | `1` | Generations and the counter |
-| `GENERATION_AUTHORITY_KEY` | `""` | Empty in `v0.1.0` and `v0.1.1`; `v0.1.2` sets it from `/generate-generation` (steps 4.7–4.8) |
+| `GENERATION_AUTHORITY_KEY` | `1wO0nULe…` | Empty in `v0.1.0` and `v0.1.1`; set in `v0.1.2` from `/generate-generation` (steps 4.7–4.8) |
 | `GENERATION_FLOOR` | `133` | coordinator-a's `/status .mail.generation` when stopped (33, 2026-12-12), an upper bound on the prod edge's: it left the prod edge on 2026-12-01 with the same disk. + 100; step 4.3 |
 | `COORDINATOR_HOSTS` | `coordinator.fount.containers.tinfoil.dev` | Exactly one host (re-review N5). Set from `v0.1.0`, as the vault allows it without the authority key; the runbook adds it in `v0.1.2` (step 4.8) |
 | `COUNT_FLOOR` | `0` | A first register; no backup exists yet |
