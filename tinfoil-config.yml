@@ -7,7 +7,7 @@
 # mail and Cloud keys never mix. Everything here is measured, so every value
 # is public, and changing one takes a new release.
 #
-# DRAFT, from fount-mail-vault d36b043 cloud/tinfoil-config.yml. Each value not
+# DRAFT, from fount-mail-vault dbfbb0a (main) cloud/tinfoil-config.yml. Each value not
 # known yet carries a TODO marker naming work G; the release check refuses a
 # tag while one is left in this file.
 cvm-version: 0.14.19 # https://github.com/tinfoilsh/cvmimage/releases/latest, no `v`
@@ -27,7 +27,7 @@ networks:
 containers:
   - name: vault
     # fount-mail-vault's Build Image, run from main at a commit with
-    # COORDINATOR_MODE (d36b043 or later). No such image exists yet: GHCR has
+    # COORDINATOR_MODE (e9f0f12 or later). No such image exists yet: GHCR has
     # only v0.1.0, v0.2.0 and v0.2.1 (sha256:3912264d…, the mail pair's).
     image: "TODO(G): ghcr.io/fount-labs/fount-mail-vault@sha256:<Build Image from main>"
     networks: [peers]
@@ -54,11 +54,17 @@ containers:
       - COORDINATOR_MODE: "1"
       - GENERATION_AUTHORITY_KEY: "" # empty in v0.1.0 and v0.1.1, which run /generate-generation (step 4.7); v0.1.2 sets it, and it becomes the edge's COORDINATOR_AUTHORITY_KEY
       # At least the highest generation the edge has seen, or it refuses the
-      # new coordinator's first as stale_generation. coordinator-a's
-      # /status .mail.generation was 6 on 2026-11-25 00:11 UTC, plus 100 for
-      # its boots until step 8 swaps the edge's key.
-      - GENERATION_FLOOR: "106"
+      # new coordinator's first as stale_generation. coordinator-a left the
+      # prod edge on 2026-12-01 for the dev edge, keeping its disk and so its
+      # count, and was stopped on 2026-12-12 at /status .mail.generation 33:
+      # the prod edge has seen at most that. Plus 100 to spare.
+      - GENERATION_FLOOR: "133"
       - COUNT_FLOOR: "0" # a first register: no backup exists yet; after a total loss, at least the newest backup's security sequence
+      # The prod coordinator's hostname, exactly one (re-review N5: two listed
+      # hosts' instances fence each other at every restart). A boot is only for
+      # the enclave whose attested TLS key serves it. Required with
+      # GENERATION_AUTHORITY_KEY, allowed from v0.1.0.
+      - COORDINATOR_HOSTS: "coordinator.fount.containers.tinfoil.dev"
 
 shim:
   upstream-port: 8080
@@ -66,7 +72,6 @@ shim:
     - /health
     - /status
     - /generate
-    - /generate-send
     - /transfer/begin
     - /transfer/finish
     - /recovery/bundle
